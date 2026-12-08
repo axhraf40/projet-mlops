@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-08T18:44:07.907073+00:00",
+  "source": "val",
+  "simulation": false,
+  "modele_version": 2,
+  "transactions": 56745,
+  "reference_lignes": 66660,
+  "psi": {
+    "Amount": 0.0022,
+    "V14": 0.089,
+    "V4": 0.1727,
+    "V12": 0.0123,
+    "V10": 0.0874,
+    "V17": 0.0343
+  },
+  "niveaux": {
+    "Amount": "OK",
+    "V14": "OK",
+    "V4": "SURVEILLANCE",
+    "V12": "OK",
+    "V10": "OK",
+    "V17": "OK"
+  },
+  "alertes_par_jour": 278.3,
+  "ratio_budget": 1.39,
+  "decision": "RIEN",
+  "motif": "aucune dérive au-dessus des seuils"
+}

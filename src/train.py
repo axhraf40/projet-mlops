@@ -124,8 +124,10 @@ def main(recent: bool = False, configs: list[str] | None = None):
     client.set_model_version_tag(name, mv.version, "seuil_budget", f"{best['seuil']:.6f}")
     client.set_model_version_tag(name, mv.version, "famille", best["famille"])
     client.set_model_version_tag(name, mv.version, "fenetre", "recente" if recent else "initiale")
-    pd.DataFrame(results).to_csv(ROOT / "reports" / "sweep_results.csv", index=False)
-    (ROOT / "reports" / "train_summary.json").write_text(json.dumps(
+    # Un réentraînement n'écrase pas les sorties suivies par DVC.
+    suffixe = "_reentrainement" if recent else ""
+    pd.DataFrame(results).to_csv(ROOT / "reports" / f"sweep_results{suffixe}.csv", index=False)
+    (ROOT / "reports" / f"train_summary{suffixe}.json").write_text(json.dumps(
         {"meilleur": best, "version_registre": int(mv.version), "nb_runs": len(results)}, indent=2))
     print(f"\nMeilleur : {best['famille']} {best['cfg']} PR-AUC={best['pr_auc']:.4f} -> v{mv.version} (challenger)")
     return {"version": int(mv.version), "pr_auc": best["pr_auc"]}

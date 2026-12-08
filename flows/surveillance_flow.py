@@ -34,7 +34,7 @@ def controler_derive(simuler: bool) -> dict:
 @task
 def reentrainer() -> dict:
     lancer("src.train", "--fenetre-recente", "--familles", "hist_gb_pondere")
-    return json.loads((ROOT / "reports" / "train_summary.json").read_text())
+    return json.loads((ROOT / "reports" / "train_summary_reentrainement.json").read_text())
 
 
 @task
