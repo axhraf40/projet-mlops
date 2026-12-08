@@ -1,0 +1,40 @@
+# Tous les réglages du projet. Le code ne contient aucun nombre métier.
+seed: 42
+data:
+  raw: data/raw/creditcard.csv
+  # Découpage temporel : les transactions sont triées par Time, jamais mélangées.
+  part_train: 0.60
+  part_val: 0.20          # le reste (20 %) est le test
+features:
+  pca: [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20,
+        V21, V22, V23, V24, V25, V26, V27, V28]
+  brutes: [Time, Amount]
+  target: Class
+business:
+  alertes_par_jour: 200       # capacité de l'équipe de contrôle (4 analystes x 50 dossiers)
+  transactions_par_jour: 142404   # 284 807 transactions sur deux jours
+  cout_revue: 5.0             # coût d'examen d'une alerte par un analyste, en euros
+  latence_max_ms: 100
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: fraude-carte
+  model_name: fraude-carte
+sweep:
+  logreg_C: [0.01, 0.1, 1.0]
+  rf: [{n_estimators: 100, max_depth: 8}, {n_estimators: 200, max_depth: 12}]
+  hgb: [{learning_rate: 0.05, max_depth: 3}, {learning_rate: 0.05, max_depth: 6},
+        {learning_rate: 0.1, max_depth: 3}, {learning_rate: 0.1, max_depth: 6},
+        {learning_rate: 0.2, max_depth: 4}]
+  hgb_poids_classe: [1, 10, 50]      # poids de la classe fraude, testé sur la meilleure config
+  sous_echantillonnage: [0.01, 0.05] # ratio fraude/normal visé, appliqué au SEUL jeu d'entraînement
+automl:
+  flaml_time_budget: 120
+  h2o_max_models: 8
+  h2o_max_runtime_s: 300
+monitoring:
+  psi_alerte: 0.20
+  psi_surveillance: 0.10
+  depassement_budget_max: 1.5   # alerte si le volume d'alertes dépasse 150 % du budget
+success:
+  rappel_min_au_budget: 0.75    # au moins 75 % des fraudes détectées dans le budget d'alertes
+  latence_p95_max_ms: 100

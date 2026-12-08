@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+mlruns/
+mlflow.db
+mlartifacts/
+monitoring/logs/
+mobile/node_modules/
+mobile/.expo/
+.pytest_cache/
+/models/model.joblib
+/data/processed
+/data/raw/creditcard.csv
