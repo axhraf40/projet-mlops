@@ -10,6 +10,3 @@ monitoring/logs/
 mobile/node_modules/
 mobile/.expo/
 .pytest_cache/
-/models/model.joblib
-/data/processed
-/data/raw/creditcard.csv
