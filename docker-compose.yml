@@ -1,0 +1,26 @@
+# Pile locale complète : API de score, console web, interface MLflow.
+services:
+  api:
+    build: .
+    image: fraude-api:1
+    env_file: .env
+    environment:
+      CORS_ORIGINS: http://localhost:5000,http://localhost:8081
+    ports: ["8000:8000"]
+    volumes: ["./monitoring:/app/monitoring"]
+  web:
+    build: {context: ., dockerfile: Dockerfile.web}
+    image: fraude-web:1
+    env_file: .env
+    environment:
+      API_URL: http://api:8000
+    ports: ["5000:5000"]
+    depends_on:
+      api: {condition: service_healthy}
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    command: mlflow ui --backend-store-uri sqlite:////mlflow/mlflow.db --host 0.0.0.0 --port 5001
+    working_dir: /mlflow
+    ports: ["5001:5001"]
+    volumes: ["./mlflow.db:/mlflow/mlflow.db", "./mlruns:/mlflow/mlruns"]
+    profiles: [outils]

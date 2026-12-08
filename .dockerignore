@@ -1,0 +1,13 @@
+.git
+.dvc/cache
+data/
+mlruns/
+mlflow.db
+.venv
+venv
+**/__pycache__
+reports/
+mobile/
+tests/
+monitoring/logs/
+.env

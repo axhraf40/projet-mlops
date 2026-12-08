@@ -1,0 +1,12 @@
+# Réglages non secrets. La clé d'API et le sel sont dans un Secret créé à la main (voir guide) :
+#   kubectl -n fraude create secret generic fraude-secrets --from-literal=API_KEY=... \
+#     --from-literal=PSEUDO_SALT=... --from-literal=FLASK_SECRET=...
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fraude-config
+  namespace: fraude
+data:
+  CORS_ORIGINS: "http://localhost:30050,http://localhost:8081"
+  API_URL: "http://fraude-api:8000"
+  MAX_LOT: "1000"

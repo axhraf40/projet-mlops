@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fraude-api
+  namespace: fraude
+  labels: {app: fraude-api}
+spec:
+  replicas: 2
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: fraude-api}}
+  template:
+    metadata:
+      labels: {app: fraude-api}
+    spec:
+      containers:
+        - name: api
+          image: fraude-api:1
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          envFrom:
+            - configMapRef: {name: fraude-config}
+            - secretRef: {name: fraude-secrets}
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 20
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fraude-api
+  namespace: fraude
+spec:
+  type: NodePort
+  selector: {app: fraude-api}
+  ports: [{port: 8000, targetPort: 8000, nodePort: 30080}]
