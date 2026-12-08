@@ -1,0 +1,11 @@
+# Dépendances de l'image de l'API seulement (pas d'AutoML, pas de MLflow).
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+pyyaml==6.0.4
+shap==0.46.0
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+python-dotenv==1.0.1
