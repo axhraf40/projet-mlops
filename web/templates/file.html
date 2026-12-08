@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h3>File de revue ({{ alertes|length }} alerte{{ 's' if alertes|length > 1 }})</h3>
+  {% if erreur %}<div class="bandeau erreur">{{ erreur }}</div>{% endif %}
+  {% if not alertes and not erreur %}<p>Aucune alerte en attente.</p>{% endif %}
+  {% if alertes %}
+  <table><tr><th>Reçue</th><th>Transaction (hachée)</th><th>Montant</th><th>Score</th><th>Motifs</th><th>Décision</th></tr>
+  {% for a in alertes %}
+  <tr><td>{{ a.ts[11:19] }}</td><td><code>{{ a.id }}</code></td><td>{{ '%.2f'|format(a.Amount) }} €</td>
+      <td>{{ '%.1f'|format(a.score*100) }} %</td><td>{{ a.motifs|join(', ') }}</td>
+      <td><form method="post" action="{{ url_for('avis', id_=a.id) }}" style="display:flex;gap:6px">
+        <input type="hidden" name="analyste" value="console-web">
+        <button class="rouge" name="verdict" value="fraude_confirmee">Fraude</button>
+        <button class="vert" name="verdict" value="legitime">Légitime</button></form></td></tr>
+  {% endfor %}</table>
+  {% endif %}
+</div>
+{% endblock %}

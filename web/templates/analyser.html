@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="grille">
+<div class="carte">
+  <h3>Transaction à analyser</h3>
+  <p style="font-size:13px;color:#5B6770">Choisissez un exemple tiré du jeu de test, ou collez la transaction reçue du terminal de paiement.</p>
+  <form method="get" style="margin-bottom:10px">
+    <select name="exemple" onchange="this.form.submit()">
+      <option value="">Charger un exemple…</option>
+      {% for e in exemples %}<option value="{{ loop.index0 }}">{{ e.nom }}</option>{% endfor %}
+    </select>
+  </form>
+  <form method="post">
+    <textarea name="transaction" placeholder='{"Time": 0, "Amount": 12.5, "V1": ...}'>{{ saisie }}</textarea>
+    <p><button type="submit">Calculer le risque</button></p>
+  </form>
+</div>
+<div class="carte">
+  <h3>Résultat</h3>
+  {% if erreur %}<div class="bandeau erreur">{{ erreur }}</div>{% endif %}
+  {% if resultat %}
+    {% if resultat.decision == 'ALERTE_REVUE_HUMAINE' %}
+      <div class="bandeau alerte"><b>Paiement suspendu.</b> Il part dans la file de revue d'un analyste.</div>
+    {% else %}
+      <div class="bandeau ok"><b>Paiement accepté.</b> Le score reste sous le seuil d'alerte.</div>
+    {% endif %}
+    <div class="score">{{ '%.1f'|format(resultat.score * 100) }} %</div>
+    <div style="color:#5B6770;font-size:13px">score de risque (seuil {{ '%.1f'|format(resultat.modele.seuil_alerte * 100) }} %) · calculé en {{ resultat.latence_ms }} ms</div>
+    {% if resultat.motifs %}
+      <h4>Pourquoi ce score</h4>
+      <table><tr><th>Variable</th><th>Valeur</th><th>Poids vers « fraude »</th></tr>
+      {% for m in resultat.motifs %}<tr><td>{{ m.libelle }}</td><td>{{ m.valeur }}</td><td>+{{ m.contribution }}</td></tr>{% endfor %}
+      </table>
+    {% endif %}
+  {% elif not erreur %}<p style="color:#5B6770">Aucun calcul pour l'instant.</p>{% endif %}
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block contenu %}
+{% if erreur %}<div class="bandeau erreur">{{ erreur }}</div>{% endif %}
+{% if data %}{% set d = data.dernier %}
+<div class="carte">
+  <h3>Dernier contrôle de dérive</h3>
+  <p>{{ d.date[:16].replace('T', ' ') }} UTC · {{ d.transactions }} transactions · modèle v{{ d.modele_version }}{% if d.simulation %} · <b>dérive simulée</b>{% endif %}</p>
+  <div class="bandeau {{ 'ok' if d.decision == 'RIEN' else 'erreur' }}"><b>Décision : {{ d.decision }}</b> ({{ d.motif }})</div>
+  <table><tr><th>Variable</th><th>PSI</th><th>Niveau</th></tr>
+  {% for v, x in d.psi.items() %}<tr><td>{{ v }}</td><td>{{ '%.3f'|format(x) }}</td><td><span class="pastille p-{{ d.niveaux[v] }}">{{ d.niveaux[v] }}</span></td></tr>{% endfor %}
+  </table>
+  <p>Volume d'alertes : {{ d.alertes_par_jour }} par jour, soit {{ (d.ratio_budget*100)|round|int }} % du budget de l'équipe.</p>
+</div>
+<div class="carte">
+  <h3>Historique des contrôles</h3>
+  <table><tr><th>Date</th><th>Décision</th><th>Alertes / jour</th><th>% du budget</th><th>Simulation</th></tr>
+  {% for h in data.historique|reverse %}<tr><td>{{ h.date[:16].replace('T',' ') }}</td><td>{{ h.decision }}</td><td>{{ h.alertes_par_jour }}</td><td>{{ (h.ratio_budget*100)|round|int }} %</td><td>{{ 'oui' if h.simulation else 'non' }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}
