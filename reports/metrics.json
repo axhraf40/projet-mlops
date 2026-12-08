@@ -1,0 +1,68 @@
+{
+  "modele": "fraude-carte v2 (hist_gb_pondere)",
+  "seuil": 0.758654,
+  "pr_auc": 0.7858535215051575,
+  "roc_auc": 0.9870442241366154,
+  "politique_budget": {
+    "alertes": 84,
+    "fraudes": 74,
+    "fraudes_detectees": 57,
+    "rappel": 0.7702702702702703,
+    "precision": 0.6785714285714286,
+    "montant_fraude_total": 7727.67,
+    "montant_intercepte": 5090.4,
+    "part_montant_intercepte": 0.6587237809067933,
+    "cout_revue": 420.0,
+    "economie_nette": 4670.4,
+    "alertes_par_jour": 263.35728282168515
+  },
+  "politique_seuil_0_5": {
+    "alertes": 163,
+    "fraudes": 74,
+    "fraudes_detectees": 59,
+    "rappel": 0.7972972972972973,
+    "precision": 0.3619631901840491,
+    "montant_fraude_total": 7727.67,
+    "montant_intercepte": 5329.88,
+    "part_montant_intercepte": 0.6897137170712517,
+    "cout_revue": 815.0,
+    "economie_nette": 4514.88
+  },
+  "regle_gros_montants_meme_volume": {
+    "alertes": 84,
+    "fraudes": 74,
+    "fraudes_detectees": 0,
+    "rappel": 0.0,
+    "precision": 0.0,
+    "montant_fraude_total": 7727.67,
+    "montant_intercepte": 0.0,
+    "part_montant_intercepte": 0.0,
+    "cout_revue": 420.0,
+    "economie_nette": -420.0
+  },
+  "modele_naif": {
+    "exactitude_tout_legitime": 0.9986959433264019
+  },
+  "segments_montant": [
+    {
+      "segment": "montant < 10",
+      "transactions": 21674,
+      "fraudes": 44,
+      "rappel": 0.8181818181818182
+    },
+    {
+      "segment": "10 \u00e0 100",
+      "transactions": 25180,
+      "fraudes": 15,
+      "rappel": 0.7333333333333333
+    },
+    {
+      "segment": "> 100",
+      "transactions": 9892,
+      "fraudes": 15,
+      "rappel": 0.6666666666666666
+    }
+  ],
+  "critere_rappel_atteint": true,
+  "critere_budget_respecte": false
+}

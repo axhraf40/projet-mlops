@@ -1,0 +1,18 @@
+{
+  "meilleur": {
+    "run_id": "78a035056b474f3c93fec67b6e33f621",
+    "famille": "hist_gb_pondere",
+    "cfg": "{'learning_rate': 0.05, 'max_depth': 3, 'poids_fraude': 50}",
+    "pr_auc": 0.7876872197671596,
+    "roc_auc": 0.976762308678838,
+    "rappel_budget": 0.7894736842105263,
+    "precision_budget": 0.5625,
+    "part_montant_intercepte": 0.6342656296372605,
+    "economie_nette": 7357.76,
+    "latence_us_par_ligne": 1.1866146092189924,
+    "seuil": 0.7586543394893537,
+    "duree_entrainement_s": 1.1353691409999556
+  },
+  "version_registre": 2,
+  "nb_runs": 15
+}

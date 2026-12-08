@@ -1,0 +1,32 @@
+stages:
+  preparer:
+    cmd: python -m src.prepare
+    deps: [src/prepare.py, src/common.py, data/raw/creditcard.csv]
+    params: [data, features]
+    outs: [data/processed]
+    metrics: [{reports/data_stats.json: {cache: false}}]
+  entrainer:
+    cmd: python -m src.train
+    deps: [src/train.py, src/features.py, src/common.py, data/processed]
+    params: [sweep, business, seed]
+    outs: [{reports/sweep_results.csv: {cache: false}}]
+    metrics: [{reports/train_summary.json: {cache: false}}]
+  promouvoir:
+    cmd: python -m src.promote
+    deps: [src/promote.py, reports/train_summary.json]
+    outs: [models/model.joblib, {models/model_meta.json: {cache: false}}]
+  evaluer:
+    cmd: python -m src.evaluate
+    deps: [src/evaluate.py, models/model.joblib, data/processed]
+    metrics: [{reports/metrics.json: {cache: false}}]
+    plots: [{reports/evaluation.png: {cache: false}}]
+  expliquer:
+    cmd: python -m src.explain
+    deps: [src/explain.py, src/motifs.py, models/model.joblib, reports/metrics.json]
+    outs:
+      - reports/fiche_modele.md: {cache: false}
+      - reports/explicabilite.json: {cache: false}
+      - reports/shap_global.png: {cache: false}
+      - reports/shap_local.png: {cache: false}
+      - reports/lime_local.png: {cache: false}
+      - reports/equite.png: {cache: false}

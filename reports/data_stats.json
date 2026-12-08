@@ -1,0 +1,27 @@
+{
+  "doublons_retires": 1081,
+  "train": {
+    "lignes": 170235,
+    "fraudes": 342,
+    "taux_fraude_pct": 0.2009,
+    "jours": 1.393,
+    "debut_h": 0.0,
+    "fin_h": 33.44
+  },
+  "val": {
+    "lignes": 56745,
+    "fraudes": 57,
+    "taux_fraude_pct": 0.1004,
+    "jours": 0.288,
+    "debut_h": 33.44,
+    "fin_h": 40.34
+  },
+  "test": {
+    "lignes": 56746,
+    "fraudes": 74,
+    "taux_fraude_pct": 0.1304,
+    "jours": 0.319,
+    "debut_h": 40.34,
+    "fin_h": 48.0
+  }
+}

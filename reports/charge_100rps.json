@@ -1,0 +1,17 @@
+{
+  "requetes": 3000,
+  "mode": "debit impose 100.0 req/s",
+  "clients_simultanes": 20,
+  "codes": {
+    "200": 3000
+  },
+  "debit_req_s": 100.0,
+  "client_p50_ms": 8.0,
+  "client_p95_ms": 11.9,
+  "client_p99_ms": 14.9,
+  "serveur_p50_ms": 6.17,
+  "serveur_p95_ms": 9.49,
+  "serveur_p99_ms": 12.35,
+  "budget_ms": 100,
+  "p95_sous_budget": true
+}

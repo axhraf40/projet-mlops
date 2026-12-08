@@ -1,0 +1,16 @@
+{
+  "requetes": 2000,
+  "clients_simultanes": 1,
+  "codes": {
+    "200": 2000
+  },
+  "debit_req_s": 120.4,
+  "client_p50_ms": 8.3,
+  "client_p95_ms": 11.3,
+  "client_p99_ms": 14.3,
+  "serveur_p50_ms": 6.58,
+  "serveur_p95_ms": 9.08,
+  "serveur_p99_ms": 12.23,
+  "budget_ms": 100,
+  "p95_sous_budget": true
+}

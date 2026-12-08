@@ -1,0 +1,9 @@
+{
+  "nom": "fraude-carte",
+  "version": 2,
+  "alias": "champion",
+  "run_id": "78a035056b474f3c93fec67b6e33f621",
+  "famille": "hist_gb_pondere",
+  "pr_auc_val": 0.7877,
+  "seuil_alerte": 0.758654
+}

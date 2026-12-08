@@ -1,0 +1,17 @@
+{
+  "requetes": 3000,
+  "mode": "saturation 20 clients",
+  "clients_simultanes": 20,
+  "codes": {
+    "200": 3000
+  },
+  "debit_req_s": 163.0,
+  "client_p50_ms": 118.5,
+  "client_p95_ms": 190.5,
+  "client_p99_ms": 258.0,
+  "serveur_p50_ms": 106.34,
+  "serveur_p95_ms": 172.77,
+  "serveur_p99_ms": 228.84,
+  "budget_ms": 100,
+  "p95_sous_budget": false
+}

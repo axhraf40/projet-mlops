@@ -1,0 +1,108 @@
+{
+  "importance_globale_top10": {
+    "V14": 0.6075,
+    "V4": 0.3118,
+    "V8": 0.2375,
+    "V12": 0.1922,
+    "heure": 0.1654,
+    "V5": 0.1075,
+    "V3": 0.0995,
+    "V18": 0.0886,
+    "V21": 0.087,
+    "Amount": 0.0819
+  },
+  "transaction_expliquee": {
+    "indice_test": 35379,
+    "score": 0.9913073516581791,
+    "motifs": [
+      {
+        "variable": "V14",
+        "libelle": "composante anonymisée V14",
+        "contribution": 3.9215,
+        "valeur": -4.288
+      },
+      {
+        "variable": "V10",
+        "libelle": "composante anonymisée V10",
+        "contribution": 1.3499,
+        "valeur": -4.5335
+      },
+      {
+        "variable": "V12",
+        "libelle": "composante anonymisée V12",
+        "contribution": 1.3142,
+        "valeur": -5.2672
+      }
+    ],
+    "lime_top5": [
+      [
+        "V14 <= -0.71",
+        0.0444
+      ],
+      [
+        "V4 > 0.21",
+        0.0392
+      ],
+      [
+        "V12 <= -0.14",
+        0.0159
+      ],
+      [
+        "V8 > 0.23",
+        -0.0106
+      ],
+      [
+        "V21 > 0.38",
+        0.0055
+      ]
+    ]
+  },
+  "equite": {
+    "periode": {
+      "par_groupe": [
+        {
+          "sensitive_feature_0": "après-midi (16h-20h)",
+          "rappel": 0.7884615384615384,
+          "taux_faux_positifs": 0.0004345210241326292,
+          "taux_alerte": 0.0018018018018018018,
+          "transactions": 29970,
+          "fraudes": 52
+        },
+        {
+          "sensitive_feature_0": "soirée (20h-24h)",
+          "rappel": 0.7272727272727273,
+          "taux_faux_positifs": 0.0005232862375719519,
+          "taux_alerte": 0.001120406334030475,
+          "transactions": 26776,
+          "fraudes": 22
+        }
+      ],
+      "ecart_rappel": 0.06118881118881114,
+      "ecart_faux_positifs": 8.876521343932267e-05,
+      "ratio_taux_alerte": 0.6218255153869136
+    },
+    "montant": {
+      "par_groupe": [
+        {
+          "sensitive_feature_0": "montant >= 10",
+          "rappel": 0.7,
+          "taux_faux_positifs": 0.00025683465555618974,
+          "taux_alerte": 0.0008553832116788322,
+          "transactions": 35072,
+          "fraudes": 30
+        },
+        {
+          "sensitive_feature_0": "petit montant (< 10)",
+          "rappel": 0.8181818181818182,
+          "taux_faux_positifs": 0.0008321775312066575,
+          "taux_alerte": 0.002491464427424564,
+          "transactions": 21674,
+          "fraudes": 44
+        }
+      ],
+      "ecart_rappel": 0.11818181818181828,
+      "ecart_faux_positifs": 0.0005753428756504677,
+      "ratio_taux_alerte": 0.34332547648012973
+    }
+  }
+}
