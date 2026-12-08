@@ -6,7 +6,7 @@ Le service note chaque paiement en quelques millisecondes. Au-dessus d'un seuil 
 l'équipe de contrôle (200 alertes par jour), le paiement est suspendu et part en revue humaine avec ses
 trois motifs principaux. Le modèle ne bloque jamais seul une carte.
 
-Le guide de déploiement pas à pas (Windows) est dans `docs/` ; ce fichier résume les commandes.
+Le compte rendu et le guide de déploiement pas à pas (Windows) sont dans `docs/` ; ce fichier résume les commandes.
 
 ## Démarrage rapide (Windows, PowerShell)
 
