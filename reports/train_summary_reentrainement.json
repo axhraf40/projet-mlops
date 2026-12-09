@@ -1,6 +1,6 @@
 {
   "meilleur": {
-    "run_id": "6cb0677915fc44a4b020edf10bd283e5",
+    "run_id": "eccf6e204d7a40cb80c94e11bc6bba9a",
     "famille": "hist_gb_pondere",
     "cfg": "{'learning_rate': 0.05, 'max_depth': 3, 'poids_fraude': 50}",
     "pr_auc": 0.845553084190919,
@@ -9,9 +9,9 @@
     "precision_budget": 0.7,
     "part_montant_intercepte": 0.9800857645978248,
     "economie_nette": 6501.159999999999,
-    "latence_us_par_ligne": 1.5061782680674216,
+    "latence_us_par_ligne": 6.7566806468523115,
     "seuil": 0.756133429149204,
-    "duree_entrainement_s": 1.271453068000028
+    "duree_entrainement_s": 5.782392699999036
   },
   "version_registre": 3,
   "nb_runs": 3

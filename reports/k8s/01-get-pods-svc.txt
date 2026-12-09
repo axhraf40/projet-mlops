@@ -1,0 +1,12 @@
+﻿NAME                              READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+pod/fraude-api-6bc75c7bb-jnl2t    1/1     Running   0          99s   10.244.0.5   fraude-control-plane   <none>           <none>
+pod/fraude-api-6bc75c7bb-nmw8g    1/1     Running   0          99s   10.244.0.6   fraude-control-plane   <none>           <none>
+pod/fraude-web-5d45f87b49-r8ghs   1/1     Running   0          99s   10.244.0.7   fraude-control-plane   <none>           <none>
+
+NAME                 TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/fraude-api   NodePort   10.96.18.231   <none>        8000:30080/TCP   99s   app=fraude-api
+service/fraude-web   NodePort   10.96.30.249   <none>        5000:30050/TCP   99s   app=fraude-web
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES         SELECTOR
+deployment.apps/fraude-api   2/2     2            2           99s   api          fraude-api:1   app=fraude-api
+deployment.apps/fraude-web   1/1     1            1           99s   web          fraude-web:1   app=fraude-web

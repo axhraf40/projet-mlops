@@ -1,0 +1,44 @@
+﻿Name:                   fraude-api
+Namespace:              fraude
+CreationTimestamp:      Wed, 09 Dec 2026 17:44:00 +0000
+Labels:                 app=fraude-api
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=fraude-api
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:  app=fraude-api
+  Containers:
+   api:
+    Image:      fraude-api:1
+    Port:       8000/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     1
+      memory:  768Mi
+    Requests:
+      cpu:      250m
+      memory:   384Mi
+    Liveness:   http-get http://:8000/health delay=20s timeout=1s period=15s #success=1 #failure=3
+    Readiness:  http-get http://:8000/health delay=5s timeout=1s period=5s #success=1 #failure=3
+    Environment Variables from:
+      fraude-config   ConfigMap  Optional: false
+      fraude-secrets  Secret     Optional: false
+    Environment:      <none>
+    Mounts:           <none>
+  Volumes:            <none>
+  Node-Selectors:     <none>
+  Tolerations:        <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   fraude-api-6bc75c7bb (2/2 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  99s   deployment-controller  Scaled up replica set fraude-api-6bc75c7bb from 0 to 2

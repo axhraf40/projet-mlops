@@ -1,0 +1,6 @@
+﻿GET http://localhost:30080/health
+{
+    "statut":  "ok",
+    "modele_charge":  true,
+    "version":  2
+}

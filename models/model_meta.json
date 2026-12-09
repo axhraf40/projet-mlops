@@ -2,7 +2,7 @@
   "nom": "fraude-carte",
   "version": 2,
   "alias": "champion",
-  "run_id": "78a035056b474f3c93fec67b6e33f621",
+  "run_id": "18a3b4e9ab494ba583f64382677a9f4a",
   "famille": "hist_gb_pondere",
   "pr_auc_val": 0.7877,
   "seuil_alerte": 0.758654

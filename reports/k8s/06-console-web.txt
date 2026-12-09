@@ -1,0 +1,1 @@
+﻿GET http://localhost:30050/ (console web dans le cluster) -> HTTP 200 ; bandeau hors ligne : False

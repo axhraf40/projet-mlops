@@ -58,20 +58,20 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: 6e40d0934e9e2462276f89cd99c1cac0.dir
-      size: 79049582
+      md5: 0965a6eb0297bd4a25b9846711a3ab95.dir
+      size: 79059834
       nfiles: 3
     - path: reports/data_stats.json
       hash: md5
-      md5: 1c2fbfa2d19ad05e0e6ae053cf3e0787
-      size: 476
+      md5: 2e4be98f52221eceeb68452ea53e5bcb
+      size: 502
   entrainer:
     cmd: python -m src.train
     deps:
     - path: data/processed
       hash: md5
-      md5: 6e40d0934e9e2462276f89cd99c1cac0.dir
-      size: 79049582
+      md5: 0965a6eb0297bd4a25b9846711a3ab95.dir
+      size: 79059834
       nfiles: 3
     - path: src/common.py
       hash: md5
@@ -124,19 +124,19 @@ stages:
     outs:
     - path: reports/sweep_results.csv
       hash: md5
-      md5: f780b031fef54a909a9f1d5616351bb5
-      size: 3773
+      md5: 866fb6e6ab8cf06264e68959fb2d6fa9
+      size: 3770
     - path: reports/train_summary.json
       hash: md5
-      md5: 2d3ae0597b07869ef57425d0a09ad91e
-      size: 574
+      md5: ed8f3a6a9b14e9deeb2e70186506daf4
+      size: 589
   promouvoir:
     cmd: python -m src.promote
     deps:
     - path: reports/train_summary.json
       hash: md5
-      md5: 2d3ae0597b07869ef57425d0a09ad91e
-      size: 574
+      md5: ed8f3a6a9b14e9deeb2e70186506daf4
+      size: 589
     - path: src/promote.py
       hash: md5
       md5: 1f61a7175a0e5472fb8a51d3dc3f38a6
@@ -144,23 +144,23 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 3989adc1d67239ed5a75602ce122e8e5
+      md5: e63a9aab9181be419b1411b77bac481b
       size: 185967
     - path: models/model_meta.json
       hash: md5
-      md5: 18595a8532277ee46c2e5281d3f37846
-      size: 198
+      md5: df3a738f22991a4e585cf3d013e1ca4d
+      size: 206
   evaluer:
     cmd: python -m src.evaluate
     deps:
     - path: data/processed
       hash: md5
-      md5: 6e40d0934e9e2462276f89cd99c1cac0.dir
-      size: 79049582
+      md5: 0965a6eb0297bd4a25b9846711a3ab95.dir
+      size: 79059834
       nfiles: 3
     - path: models/model.joblib
       hash: md5
-      md5: 3989adc1d67239ed5a75602ce122e8e5
+      md5: e63a9aab9181be419b1411b77bac481b
       size: 185967
     - path: src/evaluate.py
       hash: md5
@@ -169,23 +169,23 @@ stages:
     outs:
     - path: reports/evaluation.png
       hash: md5
-      md5: f7b4b73bec0b7cde142797aeb4fd3add
-      size: 106683
+      md5: eadad49c58c70a308742e9312863eca6
+      size: 80874
     - path: reports/metrics.json
       hash: md5
-      md5: 3f8110656812794f9ee565a92d56e21d
-      size: 1741
+      md5: ed77a4d9579df43e0695618c0ea2dc6f
+      size: 1808
   expliquer:
     cmd: python -m src.explain
     deps:
     - path: models/model.joblib
       hash: md5
-      md5: 3989adc1d67239ed5a75602ce122e8e5
+      md5: e63a9aab9181be419b1411b77bac481b
       size: 185967
     - path: reports/metrics.json
       hash: md5
-      md5: 3f8110656812794f9ee565a92d56e21d
-      size: 1741
+      md5: ed77a4d9579df43e0695618c0ea2dc6f
+      size: 1808
     - path: src/explain.py
       hash: md5
       md5: fc8011cb4481cfadc46d72f7204967d9
@@ -197,25 +197,25 @@ stages:
     outs:
     - path: reports/equite.png
       hash: md5
-      md5: c06ba072ce035ed0da841b77e98d6900
-      size: 59373
+      md5: 1cd594809c5f4bd7b778659091d6c4d3
+      size: 48535
     - path: reports/explicabilite.json
       hash: md5
-      md5: 5cf02ed099408aabdb88e58f5e7f55d7
-      size: 2588
+      md5: 31ffff42904daee592e8b6f035818a0a
+      size: 2695
     - path: reports/fiche_modele.md
       hash: md5
-      md5: 5b8dd92825109f24d3441668f650bc50
-      size: 2346
+      md5: f097d2454921cb00282dc910ae20effa
+      size: 2391
     - path: reports/lime_local.png
       hash: md5
-      md5: b168aa96ddfd23d4a10609491a8299ed
-      size: 36096
+      md5: dbeb2f010eed44cdf5b615b4ee73542e
+      size: 29362
     - path: reports/shap_global.png
       hash: md5
-      md5: 16fa218221d969df11039aa48e4f9e17
-      size: 116552
+      md5: aa8754dd8d3a0ba52ca24ec1df573571
+      size: 106905
     - path: reports/shap_local.png
       hash: md5
-      md5: 7611195a2a79c00930e95257780ff5fe
-      size: 95492
+      md5: 04ff1be79765d208d08e0f14d23e5664
+      size: 75952

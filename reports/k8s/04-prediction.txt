@@ -1,0 +1,33 @@
+﻿POST http://localhost:30080/v1/predire (fraude connue n°1, 51,37 €), avec la clé
+{
+    "id_transaction":  "K8S-DEMO-1",
+    "score":  0.98317,
+    "decision":  "ALERTE_REVUE_HUMAINE",
+    "motifs":  [
+                   {
+                       "variable":  "V14",
+                       "libelle":  "composante anonymisÃ©e V14",
+                       "contribution":  3.9894,
+                       "valeur":  -5.945
+                   },
+                   {
+                       "variable":  "V4",
+                       "libelle":  "composante anonymisÃ©e V4",
+                       "contribution":  1.4807,
+                       "valeur":  2.6601
+                   },
+                   {
+                       "variable":  "V10",
+                       "libelle":  "composante anonymisÃ©e V10",
+                       "contribution":  1.217,
+                       "valeur":  -3.3565
+                   }
+               ],
+    "modele":  {
+                   "nom":  "fraude-carte",
+                   "version":  2,
+                   "famille":  "hist_gb_pondere",
+                   "seuil_alerte":  0.758654
+               },
+    "latence_ms":  78.026
+}
