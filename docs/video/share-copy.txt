@@ -1,0 +1,1 @@
+142 000 paiements par jour, 4 analystes : notre modèle choisit les 200 dossiers à regarder, en 21 ms, avec ses 3 raisons. 57 fraudes sur 74 attrapées sur le test. Le modèle signale, l'analyste décide. Mini-projet MLOps 17, EMSI.
