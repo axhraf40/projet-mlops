@@ -50,3 +50,6 @@ Le fichier n'est pas dans Git : DVC le versionne.
 Déclaration demandée par l'annexe B du sujet : un assistant d'IA a servi à écrire le squelette
 du code, les tests, les manifestes et une première version du rapport. Chaque résultat chiffré du
 rapport vient d'une exécution réelle du code de ce dépôt.
+
+Aucun notebook public n'a été repris : le code de modélisation a été écrit pour ce projet. Les seules
+sources externes sont le jeu de données ULB/Worldline cité plus haut et la documentation des bibliothèques.
