@@ -10,6 +10,33 @@ depuis son téléphone. Le modèle ne bloque jamais une carte seul.
 
 ![Console web : un paiement suspendu à 98,3 %, avec les trois variables qui ont fait monter le score](docs/captures/web-analyse.png)
 
+## Captures d'écran
+
+| | |
+|---|---|
+| ![File de revue](docs/captures/web-file-de-revue.png) | ![Paiement accepté](docs/captures/web-paiement-accepte.png) |
+| **File de revue** : les paiements suspendus, l'identifiant haché, le score, les motifs et les boutons de décision. | **Paiement accepté** : score de 0,5 %, sous le seuil de 75,9 %, calculé en 5 ms. |
+| ![Transaction invalide](docs/captures/web-transaction-invalide.png) | ![API hors ligne](docs/captures/web-api-hors-ligne.png) |
+| **Transaction invalide** : l'API refuse un montant négatif et liste les champs manquants (erreur 422). | **API hors ligne** : la console prévient l'analyste et ne prend aucune décision automatique. |
+| ![Surveillance](docs/captures/web-surveillance.png) | ![Registre MLflow](docs/captures/mlflow-registre.png) |
+| **Surveillance** : PSI par variable, décision du dernier contrôle et historique. | **Registre MLflow** : versions du modèle `fraude-carte` et alias `champion` / `challenger`. |
+
+<p>
+  <img src="docs/captures/mobile-hors-ligne.png" width="74%" alt="Application mobile : file de revue, hors ligne, retour du réseau">
+  <img src="docs/captures/mobile-reglages.png" width="24%" alt="Application mobile : réglages">
+</p>
+
+**Application mobile** : la file de revue, le mode hors ligne (avis gardé sur le téléphone), l'envoi au
+retour du réseau, et l'écran des réglages (adresse de l'API et clé masquée).
+
+![Workflow Orange](docs/captures/orange-workflow.png)
+
+**Exploration dans Orange** : sur 10 000 paiements (toutes les fraudes gardées), un arbre de
+décision et une régression logistique sont entraînés sur les plus anciens et testés sur les plus
+récents. La régression logistique atteint un rappel de 0,811 et une AUC de 0,980. L'échantillon
+contient 4 % de fraudes au lieu de 0,17 %, donc ces chiffres ne se comparent pas à ceux du modèle en
+service.
+
 ## Le problème
 
 Le jeu de données contient 284 807 paiements, dont 492 fraudes (0,17 %). Un modèle qui répond
