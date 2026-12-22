@@ -1,12 +1,107 @@
 # Détection de fraude à la carte bancaire en temps réel
 
 Mini-projet 17 du module « Déploiement d'applications intelligentes » (EMSI, 2026-2027).
+Binôme : BOUHMALA Achraf et LAMSALLEM Mohamed Nizar.
 
-Le service note chaque paiement en quelques millisecondes. Au-dessus d'un seuil fixé par la capacité de
-l'équipe de contrôle (200 alertes par jour), le paiement est suspendu et part en revue humaine avec ses
-trois motifs principaux. Le modèle ne bloque jamais seul une carte.
+Un terminal de paiement envoie une transaction à l'API. L'API renvoie un score de risque en moins de
+15 ms. Au-dessus d'un seuil, le paiement est suspendu et part dans une file de revue avec ses trois
+motifs principaux. Un analyste décide ensuite « fraude » ou « légitime », depuis la console web ou
+depuis son téléphone. Le modèle ne bloque jamais une carte seul.
 
-Le compte rendu et le guide de déploiement pas à pas (Windows) sont dans `docs/` ; ce fichier résume les commandes.
+![Console web : un paiement suspendu à 98,3 %, avec les trois variables qui ont fait monter le score](docs/captures/web-analyse.png)
+
+## Le problème
+
+Le jeu de données contient 284 807 paiements, dont 492 fraudes (0,17 %). Un modèle qui répond
+« légitime » à tout a 99,87 % d'exactitude et ne détecte aucune fraude. L'exactitude ne dit donc rien
+ici. Nous mesurons le rappel (part des fraudes attrapées), la PR-AUC et le montant intercepté.
+
+Le seuil ne vient pas d'une valeur par défaut comme 0,5. Il vient de la capacité de l'équipe de
+contrôle : 200 alertes par jour. Nous avons choisi le seuil sur la validation pour rester dans ce
+budget, puis nous l'avons gardé tel quel pour le test.
+
+## Résultats sur le test
+
+Le test contient les 20 % de paiements les plus récents. Le modèle ne les a jamais vus pendant
+l'entraînement ni pendant le choix du seuil.
+
+| Mesure | Valeur |
+|---|---|
+| Modèle en service | `fraude-carte` v2, HistGradientBoosting pondéré |
+| Seuil d'alerte | 0,7587 |
+| PR-AUC / ROC-AUC | 0,786 / 0,987 |
+| Fraudes détectées | 57 sur 74 (rappel 77 %) |
+| Précision des alertes | 68 % (84 alertes) |
+| Montant de fraude intercepté | 5 090 € sur 7 728 € (66 %) |
+| Latence serveur à 50 requêtes/s | p50 7,5 ms, p95 11,5 ms (budget 100 ms) |
+
+Une règle « bloquer les plus gros montants » avec le même nombre d'alertes n'attrape aucune des
+74 fraudes.
+
+Un point reste ouvert : en soirée, le volume monte à 263 alertes par jour, soit 32 % au-dessus du
+budget. Le contrôle de dérive le signale et propose un réentraînement.
+
+## Comment on suit les modèles
+
+MLflow garde les 39 runs : le balayage manuel, FLAML, H2O AutoML et la référence en régression
+logistique. Le registre porte deux alias, `champion` (le modèle en service) et `challenger`. Un
+challenger ne remplace le champion que s'il fait mieux sur le même jeu de validation.
+
+![Runs de l'expérience fraude-carte dans MLflow](docs/captures/mlflow-runs.png)
+
+![Registre MLflow avec les alias champion et challenger](docs/captures/mlflow-registre.png)
+
+| Approche | PR-AUC (validation) |
+|---|---|
+| Référence : régression logistique | 0,646 |
+| FLAML (LightGBM) | 0,726 |
+| H2O AutoML (forêt aléatoire) | 0,744 |
+| Balayage manuel (HistGradientBoosting pondéré) | 0,788 |
+
+DVC rejoue toute la chaîne avec `dvc repro` : préparation, entraînement, promotion, évaluation et
+explications. Les données brutes sont versionnées par DVC, pas par Git.
+
+## Pourquoi le modèle a donné ce score
+
+SHAP donne l'importance globale des variables. V14 et V4 pèsent le plus. Pour chaque paiement
+suspendu, l'API renvoie les trois variables qui ont le plus poussé le score vers « fraude ». LIME
+sert à vérifier ces motifs sur un cas précis. Fairlearn compare le rappel par tranche de montant :
+82 % sous 10 €, 73 % de 10 à 100 €, 67 % au-dessus de 100 €. La fiche modèle est dans
+`reports/fiche_modele.md`.
+
+<p>
+  <img src="reports/shap_global.png" width="49%" alt="Importance globale SHAP">
+  <img src="reports/equite.png" width="49%" alt="Rappel par tranche de montant">
+</p>
+
+## Les applications des analystes
+
+La console web Flask a trois pages : analyser un paiement, traiter la file de revue, suivre la dérive.
+
+![Page Surveillance : PSI par variable, décision du dernier contrôle et historique](docs/captures/web-surveillance.png)
+
+L'application mobile Expo affiche la même file de revue. Sans réseau, elle garde les avis sur le
+téléphone et les envoie au retour de la connexion.
+
+![Application mobile : file de revue, mode hors ligne, puis envoi au retour du réseau](docs/captures/mobile-hors-ligne.png)
+
+## Dérive et réentraînement
+
+Un flux Prefect tourne chaque jour à 6 h. Il calcule le PSI des variables principales et le volume
+d'alertes. Si un seuil est dépassé, il réentraîne un challenger sur la fenêtre récente. Le challenger
+est promu s'il bat le champion ; sinon le champion reste en place. `python -m src.promote --rollback` remet la version précédente
+en service.
+
+![Simulation de dérive : le PSI dépasse le seuil et déclenche le réentraînement](reports/derive_simulee.png)
+
+## Déploiement
+
+L'API FastAPI vérifie le format de chaque transaction (422 si un champ manque) et exige l'en-tête
+`X-API-Key` (401 sans clé). Le journal ne garde que l'identifiant de transaction haché avec un sel
+secret, et aucune donnée de carte (loi 09-08). Docker construit deux images, l'API et la console. Les manifestes `k8s/` les
+déploient sur un cluster kind : 2 répliques de l'API sur le port 30080, la console sur le 30050. Les
+sorties de `kubectl` sont dans `reports/k8s/`. GitHub Actions lance les 19 tests et construit l'image
+à chaque push.
 
 ## Démarrage rapide (Windows, PowerShell)
 
@@ -23,6 +118,11 @@ python -m flask --app web.app run --port 5000
 pytest -q
 ```
 
+Le fichier `.env` contient la clé d'API et le sel de pseudonymisation. Il n'est pas versionné :
+seul `.env.example`, avec des valeurs à remplacer, est dans le dépôt.
+
+Le guide pas à pas, le compte rendu et la présentation sont dans `docs/`.
+
 ## Arborescence
 
 | Dossier | Contenu |
@@ -36,6 +136,7 @@ pytest -q
 | `tests/` | 19 tests pytest |
 | `scripts/charge.py` | mesure de latence sous charge |
 | `reports/` | métriques, graphiques, fiche modèle |
+| `docs/` | compte rendu, guides, présentation, captures |
 
 ## Données
 
