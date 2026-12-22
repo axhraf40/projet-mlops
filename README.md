@@ -76,8 +76,6 @@ challenger ne remplace le champion que s'il fait mieux sur le même jeu de valid
 
 ![Runs de l'expérience fraude-carte dans MLflow](docs/captures/mlflow-runs.png)
 
-![Registre MLflow avec les alias champion et challenger](docs/captures/mlflow-registre.png)
-
 | Approche | PR-AUC (validation) |
 |---|---|
 | Référence : régression logistique | 0,646 |
@@ -105,12 +103,8 @@ sert à vérifier ces motifs sur un cas précis. Fairlearn compare le rappel par
 
 La console web Flask a trois pages : analyser un paiement, traiter la file de revue, suivre la dérive.
 
-![Page Surveillance : PSI par variable, décision du dernier contrôle et historique](docs/captures/web-surveillance.png)
-
 L'application mobile Expo affiche la même file de revue. Sans réseau, elle garde les avis sur le
 téléphone et les envoie au retour de la connexion.
-
-![Application mobile : file de revue, mode hors ligne, puis envoi au retour du réseau](docs/captures/mobile-hors-ligne.png)
 
 ## Dérive et réentraînement
 
